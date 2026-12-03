@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vaishnav M | Software Developer, TCS Pune</title>
-  <meta name="description" content="Vaishnav M: developer at Tata Consultancy Services, Pune, with 2.5 years in performance testing (Apache JMeter) and a self-built Python trading system on AWS. Looking for software developer and forward deployed engineer roles.">
+  <meta name="description" content="Vaishnav M: developer at Tata Consultancy Services, Pune, with 2.5 years in performance testing (Apache JMeter). Projects: an automated options-trading system in Python on AWS and a macOS motion-sensor app. Looking for software developer and forward deployed engineer roles.">
   <meta name="author" content="Vaishnav M">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Vaishnav M | Software Developer">
@@ -28,7 +28,7 @@
     "alumniOf": { "@type": "CollegeOrUniversity", "name": "Sri Sairam Engineering College" },
     "email": "mailto:mvaishnav2002@gmail.com",
     "url": "https://vaishxnav.github.io/",
-    "sameAs": ["https://www.linkedin.com/in/vaishnav-m-9951021b8/", "https://github.com/Vaishxnav"]
+    "sameAs": ["https://www.linkedin.com/in/vaishxnav/", "https://github.com/Vaishxnav"]
   }
   </script>
 </head>
@@ -39,8 +39,8 @@
     <div class="bar-inner">
       <a class="mark" href="#top" aria-label="Vaishnav M, back to top">Vaishnav M</a>
       <nav aria-label="Sections">
-        <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
         <a href="#education">Education</a>
         <a href="#contact">Contact</a>
@@ -58,10 +58,10 @@
         <p class="seeking">Looking for <strong>software developer</strong> and <strong>forward deployed engineer</strong> roles.</p>
         <div class="actions">
           <a class="btn btn-primary resume-link" href="Vaishnav_M_Resume.pdf" download>Download résumé</a>
+          <a class="btn" href="#projects">See projects</a>
           <a class="btn" href="mailto:mvaishnav2002@gmail.com">Email me</a>
-          <a class="btn" href="https://www.linkedin.com/in/vaishnav-m-9951021b8/" rel="noopener">LinkedIn</a>
-          <a class="btn" href="https://github.com/Vaishxnav" rel="noopener">GitHub</a>
         </div>
+        <p class="profiles"><a href="https://www.linkedin.com/in/vaishxnav/" rel="noopener">LinkedIn</a><a href="https://github.com/Vaishxnav" rel="noopener">GitHub</a></p>
       </div>
 
       <aside class="glance" aria-labelledby="glance-title">
@@ -78,21 +78,229 @@
       </aside>
     </section>
 
-    <section class="result" aria-labelledby="result-title">
-      <h2 id="result-title">Response time on save requests, before and after the fixes my tests found</h2>
-      <div class="bars" role="img" aria-label="Response time dropped by about 50 percent after the fixes">
-        <div class="bar-row">
-          <span class="bar-label">Before</span>
-          <span class="track"><span class="fill fill-before" style="--w:100%"></span></span>
-          <span class="bar-value">100%</span>
-        </div>
-        <div class="bar-row">
-          <span class="bar-label">After</span>
-          <span class="track"><span class="fill fill-after" style="--w:50%"></span></span>
-          <span class="bar-value">~50%</span>
-        </div>
+    <section id="projects" class="work" aria-labelledby="proj-title">
+      <div class="work-head">
+        <h2 id="proj-title">Projects</h2>
+        <p>Each project below shows the problem, what I did and the result. The table is the short version.</p>
       </div>
-      <p class="note">Load tests with up to 200 concurrent users in Apache JMeter. Server load and error rates fell too.</p>
+
+      <table class="summary">
+        <caption class="sr-only">Projects at a glance</caption>
+        <thead>
+          <tr><th scope="col">Project</th><th scope="col">What it shows</th><th scope="col">Tools</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" data-label="Project"><a href="#case-saves">Slow saves under load</a><span class="where">Work at TCS</span></th>
+            <td data-label="What it shows">Performance testing, root-cause analysis, working with developers to fix issues</td>
+            <td data-label="Tools">Apache JMeter, HAR recordings</td>
+          </tr>
+          <tr>
+            <th scope="row" data-label="Project"><a href="#case-trading">Automated options-trading system</a><span class="where">Personal project</span></th>
+            <td data-label="What it shows">Backend development, broker APIs, cloud deployment, automated testing, monitoring</td>
+            <td data-label="Tools">Python, AWS Lightsail, Linux, systemd, unittest</td>
+          </tr>
+          <tr>
+            <th scope="row" data-label="Project"><a href="#case-knock">Knock-to-screenshot app for macOS</a><span class="where">Personal project</span></th>
+            <td data-label="What it shows">Systems programming, hardware sensors, running only the smallest part with admin rights</td>
+            <td data-label="Tools">macOS, IOKit HID, UNIX sockets</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Case 1 -->
+      <article class="case" id="case-saves" aria-labelledby="case-saves-title">
+        <div class="case-text">
+          <p class="kind">Work at TCS</p>
+          <h3 id="case-saves-title">Why saves slowed down under load</h3>
+          <p class="sum">My load tests traced slow save requests in an enterprise product to one repeated cause. After the fix, response time fell by about half.</p>
+          <dl class="steps">
+            <div><dt>Problem</dt><dd>Under concurrent load, save requests in a product from the TCS MasterCraft suite were a bottleneck.</dd></div>
+            <div><dt>What I did</dt><dd>Recorded real user workflows as HAR files, turned them into Apache JMeter scripts and ran load tests with up to 200 concurrent users. The results pointed to 3 critical concurrency bottlenecks.</dd></div>
+            <div><dt>Root cause</dt><dd>All three had the same cause: every save request fetched all elements in the background, even ones the user never opened.</dd></div>
+            <div><dt>Result</dt><dd>Developers changed it to load elements only when the user opens them, and I re-tested to confirm the fix. <strong>Response time dropped by about 50%</strong>, and server load and error rates fell too.</dd></div>
+          </dl>
+          <p class="tags">Apache JMeter, HAR recordings, load testing, root-cause analysis</p>
+        </div>
+
+        <figure class="case-fig">
+          <svg class="diagram" viewBox="0 0 400 176" role="img" aria-labelledby="fig1-t fig1-d">
+            <title id="fig1-t">What each save request fetched, before and after the fix</title>
+            <desc id="fig1-d">Before the fix, every save fetched all twelve elements in the illustration. After the fix, it fetches only the three the user opened.</desc>
+            <text class="d-t" x="10" y="18">Before</text>
+            <text class="d-s" x="10" y="36">Each save fetched every element</text>
+            <g class="grid-before">
+              <rect x="10" y="50" width="32" height="32" rx="3"/><rect x="50" y="50" width="32" height="32" rx="3"/><rect x="90" y="50" width="32" height="32" rx="3"/><rect x="130" y="50" width="32" height="32" rx="3"/>
+              <rect x="10" y="90" width="32" height="32" rx="3"/><rect x="50" y="90" width="32" height="32" rx="3"/><rect x="90" y="90" width="32" height="32" rx="3"/><rect x="130" y="90" width="32" height="32" rx="3"/>
+              <rect x="10" y="130" width="32" height="32" rx="3"/><rect x="50" y="130" width="32" height="32" rx="3"/><rect x="90" y="130" width="32" height="32" rx="3"/><rect x="130" y="130" width="32" height="32" rx="3"/>
+            </g>
+            <text class="d-t" x="218" y="18">After</text>
+            <text class="d-s" x="218" y="36">Only what the user opened</text>
+            <g class="grid-after">
+              <rect x="218" y="50" width="32" height="32" rx="3"/><rect class="on" x="258" y="50" width="32" height="32" rx="3"/><rect x="298" y="50" width="32" height="32" rx="3"/><rect x="338" y="50" width="32" height="32" rx="3"/>
+              <rect x="218" y="90" width="32" height="32" rx="3"/><rect x="258" y="90" width="32" height="32" rx="3"/><rect x="298" y="90" width="32" height="32" rx="3"/><rect class="on" x="338" y="90" width="32" height="32" rx="3"/>
+              <rect class="on" x="218" y="130" width="32" height="32" rx="3"/><rect x="258" y="130" width="32" height="32" rx="3"/><rect x="298" y="130" width="32" height="32" rx="3"/><rect x="338" y="130" width="32" height="32" rx="3"/>
+            </g>
+          </svg>
+
+          <p class="fig-label">Response time on save requests</p>
+          <div class="bars" role="img" aria-label="Response time dropped by about 50 percent after the fix">
+            <div class="bar-row">
+              <span class="bar-label">Before</span>
+              <span class="track"><span class="fill fill-before" style="--w:100%"></span></span>
+              <span class="bar-value">100%</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">After</span>
+              <span class="track"><span class="fill fill-after" style="--w:50%"></span></span>
+              <span class="bar-value">~50%</span>
+            </div>
+          </div>
+          <figcaption>The grids illustrate the fix. The bars show the measured drop, from load tests with up to 200 concurrent users.</figcaption>
+        </figure>
+      </article>
+
+      <!-- Case 2 -->
+      <article class="case" id="case-trading" aria-labelledby="case-trading-title">
+        <div class="case-text">
+          <p class="kind">Personal project, since September 2026</p>
+          <h3 id="case-trading-title">Automated options-trading system</h3>
+          <p class="sum">A Python system that trades Nifty, Bank Nifty and Sensex options through a broker's API, running on its own schedule on a cloud server.</p>
+          <dl class="steps">
+            <div><dt>Goal</dt><dd>Trade index options on NSE and BSE automatically, with every step from login to the closing auction on a fixed schedule.</dd></div>
+            <div><dt>What I built</dt><dd>
+              <ul>
+                <li>A trading engine of about <strong>19,000 lines of Python</strong> on the <strong>Upstox API v2</strong>: placing, changing and cancelling orders, stop orders, positions, quotes and option chains, with TOTP-based login.</li>
+                <li>A fast profit-taking component for the busy opening minutes of the market.</li>
+                <li>Deployment on an <strong>AWS Lightsail</strong> Ubuntu server, with <strong>systemd timers</strong> for login, pre-flight checks, the market-open run and the closing-auction run.</li>
+                <li>A recorder that saves the live <strong>WebSocket</strong> market feed to JSONL files, so past market days can be replayed for backtests.</li>
+                <li>An HTTPS dashboard (Python http.server and plain HTML, CSS and JavaScript behind Caddy, with login) and phone alerts through ntfy.</li>
+              </ul>
+            </dd></div>
+            <div><dt>How I know it works</dt><dd><strong>375 unit tests</strong> run against a fake broker, so tests never touch the real trading API. Pre-flight checks run before every market open.</dd></div>
+          </dl>
+          <p class="tags">Python, REST and WebSocket APIs, AWS Lightsail, Linux, systemd, Caddy, unittest, rsync and SSH</p>
+          <p class="private">The code is in a private repository. I'm happy to walk through it in an interview.</p>
+        </div>
+
+        <figure class="case-fig">
+          <svg class="diagram" viewBox="0 0 400 468" role="img" aria-labelledby="fig2-t fig2-d">
+            <title id="fig2-t">How the trading system fits together</title>
+            <desc id="fig2-d">The Upstox API sends orders and quotes over REST and a live price feed over WebSocket to a Python trading engine on an AWS Lightsail server. systemd timers run login, pre-flight checks, the market-open run and the closing-auction run. The engine writes the feed to JSONL files for backtests, serves an HTTPS dashboard and sends phone alerts. 375 unit tests run against a fake broker.</desc>
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-arrowhead" d="M0,0 L10,5 L0,10 z"/></marker>
+            </defs>
+
+            <rect class="d-box d-ext" x="10" y="8" width="380" height="54" rx="6"/>
+            <text class="d-t" x="200" y="30" text-anchor="middle">Upstox API v2, NSE and BSE</text>
+            <text class="d-s" x="200" y="48" text-anchor="middle">Orders, quotes and option chains, TOTP login</text>
+
+            <rect class="d-zone" x="10" y="84" width="380" height="268" rx="8"/>
+            <text class="d-s" x="24" y="104">AWS Lightsail server (Ubuntu)</text>
+
+            <line class="d-line" x1="232" y1="62" x2="232" y2="158" marker-start="url(#arr)" marker-end="url(#arr)"/>
+            <text class="d-s" x="222" y="136" text-anchor="end">REST</text>
+            <line class="d-line" x1="306" y1="62" x2="306" y2="158" marker-end="url(#arr)"/>
+            <text class="d-s" x="312" y="136">WebSocket</text>
+
+            <text class="d-s" x="24" y="128">systemd timers</text>
+            <rect class="d-box" x="24" y="136" width="136" height="22" rx="11"/><text class="d-p" x="36" y="151">1  Login</text>
+            <rect class="d-box" x="24" y="164" width="136" height="22" rx="11"/><text class="d-p" x="36" y="179">2  Pre-flight checks</text>
+            <rect class="d-box" x="24" y="192" width="136" height="22" rx="11"/><text class="d-p" x="36" y="207">3  Market-open run</text>
+            <rect class="d-box" x="24" y="220" width="136" height="22" rx="11"/><text class="d-p" x="36" y="235">4  Closing-auction run</text>
+            <line class="d-line" x1="160" y1="189" x2="176" y2="189" marker-end="url(#arr)"/>
+
+            <rect class="d-box d-core" x="178" y="160" width="198" height="58" rx="6"/>
+            <text class="d-t" x="277" y="184" text-anchor="middle">Trading engine</text>
+            <text class="d-s" x="277" y="203" text-anchor="middle">Python, about 19,000 lines</text>
+
+            <polyline class="d-line" points="277,218 277,262"/>
+            <polyline class="d-line" points="79,262 321,262"/>
+            <line class="d-line" x1="79" y1="262" x2="79" y2="280" marker-end="url(#arr)"/>
+            <line class="d-line" x1="200" y1="262" x2="200" y2="280" marker-end="url(#arr)"/>
+            <line class="d-line" x1="321" y1="262" x2="321" y2="280" marker-end="url(#arr)"/>
+
+            <rect class="d-box" x="24" y="282" width="110" height="50" rx="6"/>
+            <text class="d-t d-sm" x="79" y="303" text-anchor="middle">Feed recorder</text>
+            <text class="d-s" x="79" y="320" text-anchor="middle">JSONL files</text>
+            <rect class="d-box" x="145" y="282" width="110" height="50" rx="6"/>
+            <text class="d-t d-sm" x="200" y="303" text-anchor="middle">Dashboard</text>
+            <text class="d-s" x="200" y="320" text-anchor="middle">HTTPS with login</text>
+            <rect class="d-box" x="266" y="282" width="110" height="50" rx="6"/>
+            <text class="d-t d-sm" x="321" y="303" text-anchor="middle">Phone alerts</text>
+            <text class="d-s" x="321" y="320" text-anchor="middle">through ntfy</text>
+
+            <line class="d-line" x1="79" y1="332" x2="79" y2="378" marker-end="url(#arr)"/>
+            <rect class="d-box d-ext" x="24" y="380" width="170" height="48" rx="6"/>
+            <text class="d-t d-sm" x="109" y="400" text-anchor="middle">Backtests</text>
+            <text class="d-s" x="109" y="417" text-anchor="middle">replay recorded market days</text>
+            <rect class="d-box d-ext" x="206" y="380" width="170" height="48" rx="6"/>
+            <text class="d-t d-sm" x="291" y="400" text-anchor="middle">375 unit tests</text>
+            <text class="d-s" x="291" y="417" text-anchor="middle">against a fake broker</text>
+
+            <text class="d-s" x="200" y="456" text-anchor="middle">Deployed from my Mac with rsync over SSH and git</text>
+          </svg>
+          <figcaption>How the parts fit together.</figcaption>
+        </figure>
+      </article>
+
+      <!-- Case 3 -->
+      <article class="case" id="case-knock" aria-labelledby="case-knock-title">
+        <div class="case-text">
+          <p class="kind">Personal project</p>
+          <h3 id="case-knock-title">Knock-to-screenshot app for macOS</h3>
+          <p class="sum">Knock twice on a MacBook and it takes a screenshot. It's a menu bar app that reads the laptop's built-in motion sensor.</p>
+          <dl class="steps">
+            <div><dt>Idea</dt><dd>Take a screenshot without reaching for a keyboard shortcut.</dd></div>
+            <div><dt>What I built</dt><dd>
+              <ul>
+                <li>Read the Apple Silicon accelerometer through undocumented <strong>IOKit HID</strong>, using the macimu library.</li>
+                <li>Split the app into two processes that talk over a <strong>UNIX socket</strong>, so only the small sensor reader runs with admin rights.</li>
+                <li>Tuned the knock thresholds and timing windows for a MacBook Air, then triggered the built-in macOS screencapture tool.</li>
+              </ul>
+            </dd></div>
+          </dl>
+          <p class="tags">macOS, IOKit HID, UNIX sockets, signal thresholds</p>
+        </div>
+
+        <figure class="case-fig">
+          <svg class="diagram" viewBox="0 0 400 352" role="img" aria-labelledby="fig3-t fig3-d">
+            <title id="fig3-t">How a knock becomes a screenshot</title>
+            <desc id="fig3-d">A double knock moves the Apple Silicon accelerometer. A sensor helper running as admin reads it through IOKit HID and sends readings over a UNIX socket to the menu bar app, which runs as the normal user, spots the double knock and calls macOS screencapture.</desc>
+            <defs>
+              <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="d-arrowhead" d="M0,0 L10,5 L0,10 z"/></marker>
+            </defs>
+            <rect class="d-box d-dash" x="70" y="8" width="260" height="40" rx="20"/>
+            <text class="d-t d-sm" x="200" y="33" text-anchor="middle">You knock twice on the laptop</text>
+            <line class="d-line" x1="200" y1="48" x2="200" y2="70" marker-end="url(#arr3)"/>
+
+            <rect class="d-box" x="70" y="72" width="260" height="48" rx="6"/>
+            <text class="d-t d-sm" x="200" y="93" text-anchor="middle">Motion sensor</text>
+            <text class="d-s" x="200" y="110" text-anchor="middle">Apple Silicon accelerometer</text>
+            <line class="d-line" x1="200" y1="120" x2="200" y2="140" marker-end="url(#arr3)"/>
+
+            <rect class="d-box" x="70" y="142" width="260" height="48" rx="6"/>
+            <text class="d-t d-sm" x="200" y="163" text-anchor="middle">Sensor helper</text>
+            <text class="d-s" x="200" y="180" text-anchor="middle">reads the sensor through IOKit HID</text>
+
+            <line class="d-bound" x1="12" y1="206" x2="388" y2="206"/>
+            <text class="d-s" x="388" y="200" text-anchor="end">runs as admin</text>
+            <text class="d-s" x="388" y="220" text-anchor="end">runs as you</text>
+            <line class="d-line" x1="200" y1="190" x2="200" y2="226" marker-end="url(#arr3)"/>
+            <text class="d-s" x="192" y="201" text-anchor="end">UNIX socket</text>
+
+            <rect class="d-box d-core" x="70" y="228" width="260" height="48" rx="6"/>
+            <text class="d-t d-sm" x="200" y="249" text-anchor="middle">Menu bar app</text>
+            <text class="d-s" x="200" y="266" text-anchor="middle">spots the double knock</text>
+            <line class="d-line" x1="200" y1="276" x2="200" y2="296" marker-end="url(#arr3)"/>
+
+            <rect class="d-box d-ext" x="70" y="298" width="260" height="46" rx="6"/>
+            <text class="d-t d-sm" x="200" y="318" text-anchor="middle">macOS screencapture</text>
+            <text class="d-s" x="200" y="335" text-anchor="middle">saves the screenshot</text>
+          </svg>
+          <figcaption>Only the sensor helper needs admin rights.</figcaption>
+        </figure>
+      </article>
     </section>
 
     <section id="experience" class="block" aria-labelledby="exp-title">
@@ -108,49 +316,11 @@
         <p class="context">Performance and load testing of enterprise products in the TCS MasterCraft suite.</p>
         <ul>
           <li>Load-test the products with <strong>Apache JMeter</strong>, simulating up to <strong>200 concurrent users</strong> and analysing response time, throughput, error rates and server load.</li>
-          <li>Found <strong>3 critical concurrency bottlenecks</strong>: every save request fetched all elements in the background instead of only when the user opened them. After developers fixed them, <strong>response time dropped by about 50%</strong>.</li>
+          <li>Found <strong>3 critical concurrency bottlenecks</strong>: every save request fetched all elements in the background instead of only when the user opened them. After developers fixed them, <strong>response time dropped by about 50%</strong>. <a href="#case-saves">Read the case study</a></li>
           <li>Built and maintain <strong>50+ JMeter scripts</strong> from browser HAR recordings of real user workflows, and have run <strong>300+ documented test runs</strong> to check release readiness before client deployment.</li>
           <li>Configure and deploy test environments for the development team, maintain up to 5 servers (Windows for deployment, Linux for databases) and write CRUD SQL queries in pgAdmin for <strong>PostgreSQL</strong> databases on Linux VMs.</li>
           <li>Trace defects to their root cause from logs and test results, and work with developers to reproduce, fix and verify them across the SDLC.</li>
         </ul>
-      </article>
-    </section>
-
-    <section id="projects" class="block" aria-labelledby="proj-title">
-      <h2 id="proj-title">Projects</h2>
-
-      <article class="entry">
-        <div class="entry-head">
-          <div>
-            <h3>Automated options-trading system</h3>
-            <p class="org">Personal project, about 19,000 lines of Python</p>
-          </div>
-          <p class="when">September 2026 to present</p>
-        </div>
-        <ul>
-          <li>Trades Nifty, Bank Nifty and Sensex options on NSE and BSE through the <strong>Upstox API v2</strong>: orders and quotes over REST, option chains and TOTP-based login.</li>
-          <li>Runs on its own on an <strong>AWS Lightsail</strong> Ubuntu server, scheduled with <strong>systemd timers</strong> for login, pre-flight checks, market-open and closing-auction runs.</li>
-          <li>Records the live <strong>WebSocket</strong> market feed to JSONL files and replays them for backtests.</li>
-          <li>Has <strong>375 unit tests</strong> that run against a fake broker, so tests never touch the real trading API.</li>
-          <li>Includes an HTTPS dashboard (Python http.server and plain HTML, CSS and JavaScript behind Caddy, with login), phone alerts through ntfy, and deployment with rsync over SSH and git.</li>
-        </ul>
-        <p class="tags">Python, REST and WebSocket APIs, AWS, Linux, systemd, Caddy, unittest</p>
-        <p class="private">The code is in a private repository. I'm happy to walk through it in an interview.</p>
-      </article>
-
-      <article class="entry">
-        <div class="entry-head">
-          <div>
-            <h3>Knock-to-screenshot menu bar app for macOS</h3>
-            <p class="org">Personal project</p>
-          </div>
-        </div>
-        <ul>
-          <li>Reads the Apple Silicon motion sensor through undocumented <strong>IOKit HID</strong> and takes a screenshot when you knock twice on the laptop.</li>
-          <li>Split into two processes that talk over a <strong>UNIX socket</strong>, so only the sensor reader needs admin rights.</li>
-          <li>Tuned the sensitivity thresholds and knock-timing windows for a MacBook Air.</li>
-        </ul>
-        <p class="tags">macOS, IOKit, UNIX sockets</p>
       </article>
     </section>
 
@@ -195,7 +365,7 @@
       <p>Email is the quickest way to reach me.</p>
       <ul class="contact-list">
         <li><span>Email</span><a href="mailto:mvaishnav2002@gmail.com">mvaishnav2002@gmail.com</a></li>
-        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/vaishnav-m-9951021b8/" rel="noopener">linkedin.com/in/vaishnav-m-9951021b8</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/vaishxnav/" rel="noopener">linkedin.com/in/vaishxnav</a></li>
         <li><span>GitHub</span><a href="https://github.com/Vaishxnav" rel="noopener">github.com/Vaishxnav</a></li>
         <li class="resume-item"><span>Résumé</span><a class="resume-link" href="Vaishnav_M_Resume.pdf" download>Download PDF</a></li>
       </ul>
